@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Inventory | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">Document Inventory</h2>
+        <div class="topbar-meta"><span id="topbarUser"></span></div>
+      </header>
+      <main class="page-content">
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Authorized Document Catalog</h3>
+            <span id="docCountBadge" class="badge badge-neutral">0 documents</span>
+          </div>
+
+          <div class="toolbar-row">
+            <input id="searchInput" class="input" type="search" placeholder="Search by filename or department..." />
+            <select id="levelFilter" class="select">
+              <option value="">All Access Levels</option>
+              <option value="public">Public</option>
+              <option value="internal">Internal</option>
+              <option value="restricted">Restricted</option>
+              <option value="confidential">Confidential</option>
+            </select>
+            <button id="refreshDocsBtn" class="btn btn-secondary" type="button">Refresh</button>
+          </div>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Document Name</th>
+                  <th>Type</th>
+                  <th>Department</th>
+                  <th>Classification</th>
+                  <th>Pages / Chunks</th>
+                  <th>Uploaded By</th>
+                  <th>Created</th>
+                  <th id="actionsHeader">Actions</th>
+                </tr>
+              </thead>
+              <tbody id="docsTableBody">
+                <tr><td colspan="8" class="empty-state">Loading documents...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/documents.js"></script>
+</body>
+</html>

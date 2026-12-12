@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Governance & Audit | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">Governance &amp; Audit</h2>
+        <div class="topbar-meta"><span id="topbarUser"></span></div>
+      </header>
+      <main class="page-content">
+        <section id="adminUserSection" class="card section-gap" style="display: none;">
+          <div class="card-header">
+            <h3 class="card-title">User &amp; Role Management (RBAC)</h3>
+          </div>
+          <form id="createUserForm" class="toolbar-row">
+            <input id="newEmail" class="input" type="email" placeholder="user@apexbfsi.local" required />
+            <input id="newName" class="input" type="text" placeholder="Full Name" required />
+            <input id="newPass" class="input" type="password" placeholder="Password (min 6)" minlength="6" required />
+            <select id="newRole" class="select">
+              <option value="customer_support">Customer Support</option>
+              <option value="underwriter_analyst">Underwriter Analyst</option>
+              <option value="compliance_auditor">Compliance Auditor</option>
+              <option value="admin">Admin</option>
+            </select>
+            <button class="btn btn-primary" type="submit">Add User</button>
+          </form>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Name</th>
+                  <th>Email</th>
+                  <th>Role</th>
+                  <th>Status</th>
+                  <th>Created</th>
+                </tr>
+              </thead>
+              <tbody id="usersTableBody">
+                <tr><td colspan="5" class="empty-state">Loading users...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card section-gap">
+          <div class="card-header">
+            <h3 class="card-title">Security &amp; Guardrail Alerts</h3>
+            <span id="securityCount" class="badge badge-failed">0 alerts</span>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="securityTableBody">
+                <tr><td colspan="6" class="empty-state">Loading security events...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Complete Compliance Audit Trail</h3>
+            <button id="refreshAuditBtn" class="btn btn-secondary" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Time</th>
+                  <th>User</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                  <th>Status</th>
+                  <th>Details</th>
+                </tr>
+              </thead>
+              <tbody id="auditTableBody">
+                <tr><td colspan="6" class="empty-state">Loading audit logs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/governance.js"></script>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAGAS Evaluation | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">RAGAS Evaluation</h2>
+        <div class="topbar-meta"><span id="topbarUser"></span></div>
+      </header>
+      <main class="page-content">
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Run Quality Benchmark</h3>
+            </div>
+            <form id="evalForm">
+              <div class="form-group">
+                <label class="form-label" for="customQuestion">Custom Test Question (optional — leave blank to run default BFSI benchmark)</label>
+                <input id="customQuestion" class="input" type="text" placeholder="e.g., What is the minimum equity allocation for a Multi Cap Fund?" />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="customTruth">Expected Ground Truth (required if custom question is provided)</label>
+                <textarea id="customTruth" class="textarea" rows="3" placeholder="e.g., Minimum 75% equity with 25% each in large, mid, and small cap stocks."></textarea>
+              </div>
+              <button id="runEvalBtn" class="btn btn-primary" type="submit">Run RAGAS Evaluation</button>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Latest RAGAS Score Profile</h3>
+            </div>
+            <div id="ragasChart" style="width: 100%; height: 240px;"></div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Evaluation Run History</h3>
+            <button id="refreshEvalBtn" class="btn btn-secondary" type="button">Refresh</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Run ID</th>
+                  <th>Executed By</th>
+                  <th>Samples</th>
+                  <th>Faithfulness</th>
+                  <th>Relevancy</th>
+                  <th>Precision</th>
+                  <th>Recall</th>
+                  <th>Avg Latency</th>
+                  <th>Timestamp</th>
+                </tr>
+              </thead>
+              <tbody id="evalTableBody">
+                <tr><td colspan="9" class="empty-state">Loading evaluation history...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/evaluation.js"></script>
+</body>
+</html>

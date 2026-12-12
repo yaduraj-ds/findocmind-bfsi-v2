@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Document Ingestion | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">Document Ingestion</h2>
+        <div class="topbar-meta"><span id="topbarUser"></span></div>
+      </header>
+      <main class="page-content">
+        <div class="grid-2">
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Upload BFSI PDF Document</h3>
+            </div>
+            <div id="uploadAlert" class="alert" style="display: none;"></div>
+            <form id="uploadForm">
+              <div id="dropzone" class="dropzone">
+                <p style="margin-bottom: 8px; font-weight: 600; color: var(--navy-900);">Select or drop a PDF file</p>
+                <input id="pdfFile" type="file" accept=".pdf,application/pdf" required />
+              </div>
+
+              <div class="grid-3">
+                <div class="form-group">
+                  <label class="form-label" for="accessLevel">Access Classification</label>
+                  <select id="accessLevel" class="select">
+                    <option value="public">Public (All Roles)</option>
+                    <option value="internal" selected>Internal (Analyst+)</option>
+                    <option value="restricted">Restricted (Auditor+)</option>
+                    <option value="confidential">Confidential (Admin Only)</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="department">Department</label>
+                  <input id="department" class="input" type="text" value="compliance" required />
+                </div>
+                <div class="form-group">
+                  <label class="form-label" for="docType">Document Type</label>
+                  <select id="docType" class="select">
+                    <option value="Circular">Regulatory Circular</option>
+                    <option value="Master Direction">Master Direction</option>
+                    <option value="Policy" selected>Internal Policy</option>
+                    <option value="Annual Report">Annual Report</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2" style="margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="chunkSize">Chunk Size (tokens)</label>
+                  <input id="chunkSize" class="input" type="number" value="400" min="150" max="1200" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label class="form-label" for="chunkOverlap">Chunk Overlap (tokens)</label>
+                  <input id="chunkOverlap" class="input" type="number" value="50" min="0" max="300" />
+                </div>
+              </div>
+
+              <div class="action-group">
+                <button id="syncBtn" class="btn btn-primary" type="submit">Ingest Now (Sync)</button>
+                <button id="asyncBtn" class="btn btn-secondary" type="button">Queue Background Job (Celery)</button>
+              </div>
+            </form>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Ingestion Guidelines</h3>
+            </div>
+            <div class="alert alert-info">
+              <strong>Sync Ingestion</strong> parses tables with <code>pymupdf4llm</code>, embeds with <code>BAAI/bge-small-en-v1.5</code>, and indexes into Qdrant immediately.
+            </div>
+            <div class="alert alert-info" style="margin-bottom: 0;">
+              <strong>Async Queue</strong> dispatches large PDFs to Redis + Celery. Ensure Docker Redis and the Windows worker (<code>--pool=solo</code>) are running to process queued jobs.
+            </div>
+          </section>
+        </div>
+
+        <section class="card">
+          <div class="card-header">
+            <h3 class="card-title">Background Ingestion Jobs</h3>
+            <button id="refreshJobsBtn" class="btn btn-secondary" type="button">Refresh Jobs</button>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Job ID</th>
+                  <th>Document</th>
+                  <th>Classification</th>
+                  <th>Status</th>
+                  <th>Chunks</th>
+                  <th>Updated</th>
+                  <th>Error</th>
+                </tr>
+              </thead>
+              <tbody id="jobsTableBody">
+                <tr><td colspan="7" class="empty-state">Loading jobs...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/ingestion.js"></script>
+</body>
+</html>
