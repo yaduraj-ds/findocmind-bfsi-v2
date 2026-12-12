@@ -4,7 +4,15 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from backend.routes import auth_router, chat_router, documents_router
+from backend.routes import (
+    analytics_router,
+    auth_router,
+    chat_router,
+    documents_router,
+    evaluation_router,
+    governance_router,
+    ingestion_router,
+)
 from core.auth import seed_default_users
 from core.config import get_settings
 from core.database import SessionLocal, init_db
@@ -43,6 +51,10 @@ def create_app() -> FastAPI:
     application.include_router(auth_router)
     application.include_router(documents_router)
     application.include_router(chat_router)
+    application.include_router(ingestion_router)
+    application.include_router(evaluation_router)
+    application.include_router(governance_router)
+    application.include_router(analytics_router)
 
     @application.get("/api/v1/health", tags=["Health"])
     def health_check() -> dict[str, str]:

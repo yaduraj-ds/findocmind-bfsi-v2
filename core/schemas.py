@@ -139,3 +139,56 @@ class ChatResponse(BaseModel):
     latency_ms: float
     cache_hit: bool = False
     model: str
+
+class IngestionJobResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    job_id: str
+    doc_name: str
+    access_level: str
+    department: str
+    doc_type: str
+    status: str
+    chunk_count: int
+    error_message: str
+    uploaded_by: str
+    created_at: datetime
+    updated_at: datetime
+
+
+class AuditLogResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    user_email: str
+    user_role: str
+    action: str
+    status: str
+    details: str
+    created_at: datetime
+
+
+class EvalSample(BaseModel):
+    question: str = Field(min_length=3, max_length=1000)
+    ground_truth: str = Field(min_length=2, max_length=2000)
+
+
+class EvaluationRequest(BaseModel):
+    samples: list[EvalSample] = Field(default_factory=list)
+    top_k: int = Field(default=5, ge=1, le=10)
+
+
+class EvaluationRunResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: int
+    run_by: str
+    dataset_size: int
+    faithfulness: float
+    answer_relevancy: float
+    context_precision: float
+    context_recall: float
+    avg_latency_ms: float
+    details_json: str
+    created_at: datetime
