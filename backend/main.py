@@ -1,7 +1,26 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from backend.routes import auth_router
+from core.auth import seed_default_users
 from core.config import get_settings
+from core.database import SessionLocal, init_db
+from core.logging_config import configure_logging, get_logger
+
+logger = get_logger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
+    configure_logging()
+    init_db()
+    with SessionLocal() as db:
+        seed_default_users(db)
+    logger.info("FinDocMind BFSI startup complete.")
+    yield
 
 
 def create_app() -> FastAPI:
@@ -10,6 +29,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         version="2.0.0",
+        lifespan=lifespan,
     )
 
     application.add_middleware(
@@ -19,6 +39,8 @@ def create_app() -> FastAPI:
         allow_methods=["*"],
         allow_headers=["*"],
     )
+
+    application.include_router(auth_router)
 
     @application.get("/api/v1/health", tags=["Health"])
     def health_check() -> dict[str, str]:
