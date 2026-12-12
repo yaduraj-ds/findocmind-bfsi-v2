@@ -3,8 +3,8 @@ services:
     image: qdrant/qdrant:latest
     container_name: findocmind_qdrant
     ports:
-      - "6333:6333"
-      - "6334:6334"
+      - "6335:6333"
+      - "6336:6334"
     volumes:
       - qdrant_data:/qdrant/storage
     restart: unless-stopped
@@ -13,9 +13,48 @@ services:
     image: redis:7-alpine
     container_name: findocmind_redis
     ports:
-      - "6379:6379"
+      - "6380:6379"
     volumes:
       - redis_data:/data
+    restart: unless-stopped
+
+  api:
+    build: .
+    container_name: findocmind_api
+    env_file:
+      - .env
+    environment:
+      APP_HOST: 0.0.0.0
+      APP_PORT: 8000
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://localhost:6380/0
+      CELERY_BROKER_URL: redis://localhost:6380/0
+      CELERY_RESULT_BACKEND: redis://localhost:6380/0
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - qdrant
+      - redis
+    restart: unless-stopped
+
+  worker:
+    build: .
+    container_name: findocmind_worker
+    command: celery -A phases.phase2_async.celery_app worker --loglevel=info --concurrency=2
+    env_file:
+      - .env
+    environment:
+      QDRANT_URL: http://qdrant:6333
+      REDIS_URL: redis://redis:6379/0
+      CELERY_BROKER_URL: redis://redis:6379/0
+      CELERY_RESULT_BACKEND: redis://redis:6379/1
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - qdrant
+      - redis
     restart: unless-stopped
 
 volumes:
