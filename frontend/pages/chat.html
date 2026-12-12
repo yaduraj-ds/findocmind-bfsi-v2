@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Chat | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/chat.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">AI Chat Assistant</h2>
+        <div class="topbar-meta"><span id="topbarUser"></span></div>
+      </header>
+      <main class="page-content">
+        <div class="chat-layout">
+          <section class="chat-pane">
+            <div class="chat-toolbar">
+              <select id="docFilter" class="select">
+                <option value="">All Authorized Documents</option>
+              </select>
+              <select id="deptFilter" class="select">
+                <option value="">All Departments</option>
+              </select>
+              <button id="clearChatBtn" class="btn btn-secondary" type="button" style="margin-left: auto;">Clear Chat</button>
+            </div>
+            <div id="chatMessages" class="chat-messages">
+              <div class="empty-state">Ask a regulatory, policy, or compliance question against your authorized BFSI documents.</div>
+            </div>
+            <form id="chatForm" class="chat-composer">
+              <input id="questionInput" class="input" type="text" placeholder="Ask about SEBI circulars, RBI KYC directions, or internal policies..." required />
+              <button id="sendBtn" class="btn btn-primary" type="submit">Send</button>
+            </form>
+          </section>
+
+          <aside class="inspector-pane">
+            <div class="inspector-header">
+              <strong class="card-title">Citation Inspector</strong>
+              <span id="sourceCount" class="badge badge-neutral">0 sources</span>
+            </div>
+            <div id="inspectorBody" class="inspector-body">
+              <div class="empty-state">Retrieved source citations and page excerpts will appear here.</div>
+            </div>
+          </aside>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/chat.js"></script>
+</body>
+</html>

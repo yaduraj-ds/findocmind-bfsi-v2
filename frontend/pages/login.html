@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sign In | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+</head>
+<body class="login-page">
+  <main class="login-card">
+    <div class="login-header">
+      <h1>FinDocMind BFSI</h1>
+      <p>Enterprise Document Intelligence &amp; Regulatory RAG</p>
+    </div>
+
+    <div id="loginError" class="alert alert-error" style="display: none;"></div>
+
+    <form id="loginForm">
+      <div class="form-group">
+        <label class="form-label" for="email">Work Email</label>
+        <input class="input" id="email" type="email" required placeholder="admin@apexbfsi.local" />
+      </div>
+      <div class="form-group">
+        <label class="form-label" for="password">Password</label>
+        <input class="input" id="password" type="password" required placeholder="Enter password" />
+      </div>
+      <button id="loginBtn" class="btn btn-primary" type="submit" style="width: 100%;">Sign In</button>
+    </form>
+
+    <div class="demo-box">
+      <strong>Quick Demo Accounts (Click to Autofill)</strong>
+      <div class="demo-creds">
+        <button class="demo-cred-btn" type="button" data-email="admin@apexbfsi.local" data-pass="Admin@123">Admin &mdash; admin@apexbfsi.local</button>
+        <button class="demo-cred-btn" type="button" data-email="auditor@apexbfsi.local" data-pass="Auditor@123">Compliance Auditor &mdash; auditor@apexbfsi.local</button>
+        <button class="demo-cred-btn" type="button" data-email="analyst@apexbfsi.local" data-pass="Analyst@123">Underwriter Analyst &mdash; analyst@apexbfsi.local</button>
+        <button class="demo-cred-btn" type="button" data-email="support@apexbfsi.local" data-pass="Support@123">Customer Support &mdash; support@apexbfsi.local</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { loginUser } from "/js/auth.js";
+
+    const form = document.getElementById("loginForm");
+    const emailEl = document.getElementById("email");
+    const passEl = document.getElementById("password");
+    const errEl = document.getElementById("loginError");
+    const btn = document.getElementById("loginBtn");
+
+    document.querySelectorAll(".demo-cred-btn").forEach((b) => {
+      b.addEventListener("click", () => {
+        emailEl.value = b.dataset.email;
+        passEl.value = b.dataset.pass;
+      });
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      errEl.style.display = "none";
+      btn.disabled = true;
+      btn.textContent = "Signing in...";
+      try {
+        await loginUser(emailEl.value.trim(), passEl.value);
+        window.location.href = "/pages/dashboard.html";
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.style.display = "block";
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Sign In";
+      }
+    });
+  </script>
+</body>
+</html>

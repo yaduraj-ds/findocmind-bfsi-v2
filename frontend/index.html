@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinDocMind BFSI</title>
+  <script>
+    const token = localStorage.getItem("findocmind_token");
+    window.location.replace(token ? "/pages/dashboard.html" : "/pages/login.html");
+  </script>
+</head>
+<body></body>
+</html>

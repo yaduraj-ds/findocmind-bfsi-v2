@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard | FinDocMind BFSI</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="/css/components.css" />
+  <link rel="stylesheet" href="/css/dashboard.css" />
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <aside id="sidebar" class="sidebar"></aside>
+    <div class="main-area">
+      <header class="topbar">
+        <h2 id="pageTitle">Enterprise Dashboard</h2>
+        <div class="topbar-meta"><span id="topbarUser"></span></div>
+      </header>
+      <main class="page-content">
+        <section class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Indexed Documents</div>
+            <div class="kpi-value" id="kpiDocs">-</div>
+            <div class="kpi-sub" id="kpiJobs">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Total RAG Queries</div>
+            <div class="kpi-value" id="kpiQueries">-</div>
+            <div class="kpi-sub" id="kpiUsers">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Avg Query Latency</div>
+            <div class="kpi-value" id="kpiLatency">-</div>
+            <div class="kpi-sub" id="kpiTokens">-</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Cache Hit Rate</div>
+            <div class="kpi-value" id="kpiCache">-</div>
+            <div class="kpi-sub" id="kpiGuardrails">-</div>
+          </div>
+        </section>
+
+        <section class="charts-grid">
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Query &amp; Retrieval Latency Trend</h3></div>
+            <div id="latencyChart" class="chart-box"></div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h3 class="card-title">Queries by RBAC Role</h3></div>
+            <div id="roleChart" class="chart-box"></div>
+          </div>
+        </section>
+
+        <section class="health-grid">
+          <div class="card">
+            <div class="kpi-label">Active LLM Provider</div>
+            <div><span class="status-dot"></span><strong id="healthLlm">-</strong></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Vector Store Index</div>
+            <div><span class="status-dot"></span><strong id="healthVector">-</strong></div>
+          </div>
+          <div class="card">
+            <div class="kpi-label">Governance Audit Trail</div>
+            <div><span class="status-dot"></span><strong id="healthAudit">-</strong></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+  <script type="module" src="/js/analytics.js"></script>
+</body>
+</html>
